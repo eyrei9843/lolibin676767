@@ -2,74 +2,37 @@
 <html lang="de">
 <head>
 <meta charset="UTF-8">
-<title>Doxbin Das Echte</title>
+<title>Lolibin</title>
 <style>
-    body {
-        background: black;
-        color: #00ff9f;
-        font-family: "Courier New", monospace;
-        text-align: center;
-        padding: 20px;
-    }
-
-    h1 {
-        text-shadow: 0 0 10px #00ff9f;
-    }
-
-    textarea {
-        width: 80%;
-        height: 150px;
-        background: #111;
-        color: #00ff9f;
-        border: 1px solid #00ff9f;
-        padding: 10px;
-        margin-bottom: 10px;
-    }
-
-    button {
-        background: black;
-        border: 1px solid #00ff9f;
-        color: #00ff9f;
-        padding: 10px 20px;
-        cursor: pointer;
-        transition: 0.2s;
-    }
-
-    button:hover {
-        background: #00ff9f;
-        color: black;
-        box-shadow: 0 0 10px #00ff9f;
-    }
-
-    .post {
-        border: 1px solid #00ff9f;
-        margin: 10px auto;
-        padding: 10px;
-        width: 80%;
-        background: #050505;
-        text-align: left;
-        white-space: pre-wrap;
-        box-shadow: 0 0 5px #00ff9f;
-    }
-
-    .timestamp {
-        font-size: 12px;
-        color: #0affaf88;
-    }
+    body { background: black; color: #00ff9f; font-family: "Courier New", monospace; text-align: center; margin: 0; padding: 20px; display: flex; flex-direction: column; min-height: 100vh; }
+    h1 { text-shadow: 0 0 10px #00ff9f; }
+    textarea { width: 80%; height: 150px; background: #111; color: #00ff9f; border: 1px solid #00ff9f; padding: 10px; margin-bottom: 10px; }
+    button { background: black; border: 1px solid #00ff9f; color: #00ff9f; padding: 10px 20px; cursor: pointer; transition: 0.2s; }
+    button:hover { background: #00ff9f; color: black; box-shadow: 0 0 10px #00ff9f; }
+    .post { border: 1px solid #00ff9f; margin: 10px auto; padding: 10px; width: 80%; background: #050505; text-align: left; white-space: pre-wrap; box-shadow: 0 0 5px #00ff9f; }
+    .timestamp { font-size: 12px; color: #0affaf88; }
+    footer { margin-top: auto; display: flex; justify-content: space-between; padding: 10px 20px; border-top: 1px solid #00ff9f; color: #00ff9f; text-shadow: 0 0 5px #00ff9f; }
+    #posts { flex-grow: 1; }
 </style>
 </head>
 <body>
 
-<h1>Doxbin By Me</h1>
+<h1>Lolibin</h1>
 
 <textarea id="textInput" placeholder="> gib deinen text ein..."></textarea><br>
 <button onclick="addPost()">POSTEN</button>
 
 <div id="posts"></div>
 
+<footer>
+    <div>Justus S</div>
+    <div>!ATK ₿</div>
+</footer>
+
 <script>
-function loadPosts() {
-    const posts = JSON.parse(localStorage.getItem("posts")) || [];
+async function loadPosts() {
+    const res = await fetch('/posts');
+    const posts = await res.json();
     const container = document.getElementById("posts");
     container.innerHTML = "";
 
@@ -90,19 +53,16 @@ function loadPosts() {
     });
 }
 
-function addPost() {
+async function addPost() {
     const input = document.getElementById("textInput");
     const text = input.value.trim();
     if (!text) return;
 
-    const posts = JSON.parse(localStorage.getItem("posts")) || [];
-
-    posts.unshift({
-        text: text,
-        time: new Date().toLocaleString()
+    await fetch('/posts', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ text })
     });
-
-    localStorage.setItem("posts", JSON.stringify(posts));
 
     input.value = "";
     loadPosts();
