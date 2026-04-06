@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<title>Doxbin Das Echte</title>
+<style>
+    body {
+        background: black;
+        color: #00ff9f;
+        font-family: "Courier New", monospace;
+        text-align: center;
+        padding: 20px;
+    }
+
+    h1 {
+        text-shadow: 0 0 10px #00ff9f;
+    }
+
+    textarea {
+        width: 80%;
+        height: 150px;
+        background: #111;
+        color: #00ff9f;
+        border: 1px solid #00ff9f;
+        padding: 10px;
+        margin-bottom: 10px;
+    }
+
+    button {
+        background: black;
+        border: 1px solid #00ff9f;
+        color: #00ff9f;
+        padding: 10px 20px;
+        cursor: pointer;
+        transition: 0.2s;
+    }
+
+    button:hover {
+        background: #00ff9f;
+        color: black;
+        box-shadow: 0 0 10px #00ff9f;
+    }
+
+    .post {
+        border: 1px solid #00ff9f;
+        margin: 10px auto;
+        padding: 10px;
+        width: 80%;
+        background: #050505;
+        text-align: left;
+        white-space: pre-wrap;
+        box-shadow: 0 0 5px #00ff9f;
+    }
+
+    .timestamp {
+        font-size: 12px;
+        color: #0affaf88;
+    }
+</style>
+</head>
+<body>
+
+<h1>Doxbin By Me</h1>
+
+<textarea id="textInput" placeholder="> gib deinen text ein..."></textarea><br>
+<button onclick="addPost()">POSTEN</button>
+
+<div id="posts"></div>
+
+<script>
+function loadPosts() {
+    const posts = JSON.parse(localStorage.getItem("posts")) || [];
+    const container = document.getElementById("posts");
+    container.innerHTML = "";
+
+    posts.forEach(p => {
+        const div = document.createElement("div");
+        div.className = "post";
+
+        const time = document.createElement("div");
+        time.className = "timestamp";
+        time.textContent = p.time;
+
+        const text = document.createElement("div");
+        text.textContent = p.text;
+
+        div.appendChild(time);
+        div.appendChild(text);
+        container.appendChild(div);
+    });
+}
+
+function addPost() {
+    const input = document.getElementById("textInput");
+    const text = input.value.trim();
+    if (!text) return;
+
+    const posts = JSON.parse(localStorage.getItem("posts")) || [];
+
+    posts.unshift({
+        text: text,
+        time: new Date().toLocaleString()
+    });
+
+    localStorage.setItem("posts", JSON.stringify(posts));
+
+    input.value = "";
+    loadPosts();
+}
+
+loadPosts();
+</script>
+
+</body>
+</html>
